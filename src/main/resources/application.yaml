@@ -1,0 +1,53 @@
+server:
+  port: 9095
+
+spring:
+  application:
+    name: auth-service
+  # datasource details
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: karthik
+    driver-class-name: org.postgresql.Driver
+  # JPA details
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false #lazy loading only inside service
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    # config server details
+  #  config:
+  #    import: "optional:configserver:http://localhost:8888"
+  cloud:
+    config:
+      enabled: false
+
+  # Activate actuator and admin client/server location
+  boot:
+    admin:
+      client:
+        url: http://localhost:9999
+        enabled: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+# Eureka details
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    enabled: false
+  # InstanceId
+  instance:
+    instance-id: ${spring.application.name}:${random.value}
+
+security:
+  jwt:
+#    secret-key: 7b475b32334b6a8bbdca24318fb4542a4675352d74a8a9a804236caa792e963c #karthikkuruva 12345 #HS256 #32 bits
+    secret-key: iamkarthikkuruva*iamkarthikkuruva #karthikkuruva 12345 #HS256 #32 bits
+    expiration-time: 900000 # 1000*60*15 (15min)
